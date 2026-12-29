@@ -1,0 +1,23 @@
+[Unit]
+Description=LocalAI API
+After=network-online.target ollama.service
+Wants=network-online.target ollama.service
+
+[Service]
+User=localai
+Group=localai
+WorkingDirectory=/opt/localai
+EnvironmentFile=/etc/localai/localai.env
+ExecStart=/opt/localai/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/localai/data
+
+[Install]
+WantedBy=multi-user.target
